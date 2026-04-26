@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agency Sashay — Travel with Confidence</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0a0a0a;
+  --paper:#f5f2ec;
+  --cream:#faf8f4;
+  --gold:#c9a84c;
+  --gold-lt:#e8d5a3;
+  --gold-dk:#8b6914;
+  --navy:#0d1b2a;
+  --navy-mid:#1e3a5f;
+  --mist:#e8e4dc;
+  --smoke:#9a9590;
+  --white:#ffffff;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
+  --ease-smooth:cubic-bezier(0.4,0,0.2,1);
+  --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+  --nav-h:68px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ─── CUSTOM CURSOR ─── */
+.cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.2s,height 0.2s,opacity 0.2s;mix-blend-mode:multiply}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.12s var(--ease-smooth),width 0.25s,height 0.25s,opacity 0.25s;opacity:0.6}
+body:hover .cursor{opacity:1}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;
+  background:rgba(245,242,236,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(201,168,76,0.2);
+  transition:background 0.3s,box-shadow 0.3s;
+}
+nav.scrolled{background:rgba(245,242,236,0.98);box-shadow:0 1px 0 rgba(201,168,76,0.15)}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo-mark{
+  width:38px;height:38px;border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:700;font-size:13px;color:var(--gold);
+  letter-spacing:1px;
+}
+.nav-logo-name{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);letter-spacing:0.02em}
+.nav-logo-name span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none}
+.nav-links a{font-size:13px;font-weight:500;color:var(--smoke);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s var(--ease-smooth)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-book{
+  font-family:var(--sans);font-size:12px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;
+  padding:10px 22px;border:1.5px solid var(--gold);color:var(--gold);
+  transition:background 0.25s,color 0.25s;
+}
+.nav-book:hover{background:var(--gold);color:var(--white)}
+.hamburger{display:none;flex-direction:column;gap:6px;cursor:pointer;padding:6px;background:none;border:none}
+.hamburger span{width:22px;height:1.5px;background:var(--ink);display:block;transition:0.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mobile-nav{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;
+  background:var(--paper);z-index:999;padding:48px 5%;
+  flex-direction:column;gap:0;
+  transform:translateX(100%);transition:transform 0.4s var(--ease-smooth);
+}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav a{
+  display:block;font-family:var(--serif);font-size:clamp(2rem,8vw,3.5rem);
+  font-weight:300;color:var(--ink);text-decoration:none;
+  padding:12px 0;border-bottom:1px solid var(--mist);
+  transition:color 0.2s,padding-left 0.3s;
+}
+.mobile-nav a:hover{color:var(--gold);padding-left:12px}
+.mobile-nav .mob-book{
+  margin-top:auto;padding-top:32px;font-family:var(--sans);font-size:14px;
+  font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);
+  border-bottom:none;
+}
+
+/* ─── HERO ─── */
+.hero{
+  margin-top:var(--nav-h);min-height:calc(100svh - var(--nav-h));
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:80px 5% 80px 5%;background:var(--navy);
+  position:relative;overflow:hidden;
+}
+.hero-left-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1200&q=85');
+  background-size:cover;background-position:center;
+  opacity:0.15;filter:saturate(0);
+}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:24px;
+  display:flex;align-items:center;gap:12px;
+  animation:fadeUp 0.8s var(--ease-smooth) both;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold)}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(3rem,5vw,6rem);
+  font-weight:300;color:var(--white);line-height:1.05;letter-spacing:-0.01em;
+  margin-bottom:32px;
+  animation:fadeUp 0.8s 0.1s var(--ease-smooth) both;
+}
+.hero h1 em{font-style:italic;color:var(--gold-lt)}
+.hero-sub{
+  font-size:15px;color:rgba(255,255,255,0.5);line-height:1.8;max-width:380px;
+  margin-bottom:48px;
+  animation:fadeUp 0.8s 0.2s var(--ease-smooth) both;
+}
+.hero-ctas{display:flex;gap:16px;animation:fadeUp 0.8s 0.3s var(--ease-smooth) both}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--gold);color:var(--navy);
+  font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  padding:14px 28px;text-decoration:none;
+  transition:background 0.25s,transform 0.2s;position:relative;overflow:hidden;
+}
+.btn-primary:hover{background:var(--gold-lt);transform:translateY(-1px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.75);
+  font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0.06em;
+  padding:14px 28px;text-decoration:none;
+  transition:border-color 0.25s,color 0.25s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{
+  position:absolute;bottom:0;left:0;right:0;
+  display:flex;border-top:1px solid rgba(255,255,255,0.08);
+  animation:fadeUp 0.8s 0.5s var(--ease-smooth) both;
+}
+.hero-stat{flex:1;padding:20px 24px;border-right:1px solid rgba(255,255,255,0.08);position:relative}
+.hero-stat:last-child{border-right:none}
+.hero-stat-num{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--white);line-height:1}
+.hero-stat-label{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px}
+.hero-right{position:relative;display:flex;flex-direction:column}
+.hero-img-main{
+  flex:1;
+  background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=85');
+  background-size:cover;background-position:center;
+  min-height:460px;
+}
+.hero-search-panel{
+  background:var(--cream);padding:32px;
+  border-top:3px solid var(--gold);
+}
+.search-tabs{display:flex;gap:0;margin-bottom:20px}
+.search-tab{
+  font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;
+  padding:8px 18px;border:1px solid var(--mist);background:transparent;cursor:pointer;
+  color:var(--smoke);transition:0.2s;border-right:none;
+}
+.search-tab:last-child{border-right:1px solid var(--mist)}
+.search-tab.active{background:var(--gold);color:var(--white);border-color:var(--gold)}
+.search-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sf-group{display:flex;flex-direction:column;gap:6px}
+.sf-group.wide{grid-column:1/-1}
+.sf-group label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--smoke)}
+.sf-group input,.sf-group select{
+  padding:10px 14px;border:1px solid var(--mist);background:var(--white);
+  font-family:var(--sans);font-size:14px;color:var(--ink);outline:none;
+  transition:border-color 0.2s;
+}
+.sf-group input:focus,.sf-group select:focus{border-color:var(--gold)}
+.search-btn{
+  grid-column:1/-1;padding:14px;background:var(--navy);color:var(--white);
+  font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:background 0.25s;display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.search-btn:hover{background:var(--navy-mid)}
+.search-btn svg{transition:transform 0.3s}
+.search-btn:hover svg{transform:translateX(4px)}
+
+/* ─── RESULTS PANEL ─── */
+.results-panel{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(10,10,10,0.7);backdrop-filter:blur(8px);
+  align-items:flex-end;justify-content:center;
+}
+.results-panel.open{display:flex}
+.results-drawer{
+  background:var(--cream);width:100%;max-width:700px;max-height:85vh;
+  overflow-y:auto;padding:40px;position:relative;
+  animation:slideUp 0.4s var(--ease-smooth);
+}
+.results-close{
+  position:absolute;top:20px;right:20px;width:36px;height:36px;
+  background:var(--mist);border:none;cursor:pointer;
+  font-size:18px;color:var(--smoke);display:flex;align-items:center;justify-content:center;
+}
+.results-title{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.results-sub{font-size:13px;color:var(--smoke);margin-bottom:28px}
+.result-card{
+  display:grid;grid-template-columns:80px 1fr auto;gap:16px;align-items:center;
+  padding:20px;border:1px solid var(--mist);background:var(--white);margin-bottom:12px;
+  transition:border-color 0.2s,box-shadow 0.2s;cursor:pointer;
+}
+.result-card:hover{border-color:var(--gold);box-shadow:0 4px 20px rgba(201,168,76,0.12)}
+.result-icon{width:80px;height:60px;background:var(--mist);display:flex;align-items:center;justify-content:center;font-size:28px}
+.result-info-name{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--ink)}
+.result-info-detail{font-size:13px;color:var(--smoke);margin-top:3px}
+.result-info-tags{display:flex;gap:6px;margin-top:8px}
+.result-tag{font-size:11px;padding:3px 10px;background:var(--mist);color:var(--smoke);letter-spacing:0.05em}
+.result-price{text-align:right}
+.result-price-from{font-size:11px;color:var(--smoke);letter-spacing:0.06em;text-transform:uppercase}
+.result-price-amt{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--navy)}
+.result-price-btn{
+  display:block;margin-top:8px;padding:8px 16px;background:var(--gold);
+  color:var(--white);font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;transition:background 0.2s;text-align:center;
+}
+.result-price-btn:hover{background:var(--gold-dk)}
+
+/* ─── TICKER ─── */
+.ticker{
+  background:var(--gold);padding:10px 0;overflow:hidden;
+  display:flex;gap:0;white-space:nowrap;
+}
+.ticker-inner{display:flex;animation:ticker 28s linear infinite}
+.ticker-item{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--navy);padding:0 32px;display:flex;align-items:center;gap:20px;
+}
+.ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--navy-mid);flex-shrink:0}
+
+/* ─── SECTION BASE ─── */
+.section{padding:100px 5%}
+.section.alt{background:var(--cream)}
+.section.dark{background:var(--navy)}
+.sec-eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:12px;
+}
+.sec-eyebrow::before{content:'';width:20px;height:1px;background:var(--gold)}
+.sec-h2{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3.6rem);font-weight:300;line-height:1.1;color:var(--ink)}
+.sec-h2 em{font-style:italic;color:var(--gold)}
+.dark .sec-h2{color:var(--white)}
+.sec-p{font-size:16px;color:var(--smoke);line-height:1.8;margin-top:16px;max-width:540px}
+.dark .sec-p{color:rgba(255,255,255,0.5)}
+
+/* ─── SERVICES TABS ─── */
+.services-layout{display:grid;grid-template-columns:280px 1fr;gap:0;margin-top:64px;border:1px solid var(--mist);min-height:500px}
+.services-nav{border-right:1px solid var(--mist);display:flex;flex-direction:column}
+.svc-btn{
+  display:flex;align-items:center;gap:14px;padding:22px 24px;
+  border:none;background:transparent;cursor:pointer;text-align:left;
+  border-bottom:1px solid var(--mist);transition:background 0.2s;
+  position:relative;
+}
+.svc-btn:last-child{border-bottom:none}
+.svc-btn::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);transform:scaleY(0);transition:transform 0.3s var(--ease-smooth)}
+.svc-btn.active{background:var(--cream)}
+.svc-btn.active::before{transform:scaleY(1)}
+.svc-btn-icon{width:40px;height:40px;background:var(--mist);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:background 0.2s}
+.svc-btn.active .svc-btn-icon{background:var(--gold-lt)}
+.svc-btn-label{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--smoke);transition:color 0.2s}
+.svc-btn.active .svc-btn-label{color:var(--ink);font-weight:600}
+.svc-panel{display:none;padding:56px;flex-direction:column;justify-content:center}
+.svc-panel.active{display:flex}
+.svc-panel img{width:100%;height:220px;object-fit:cover;margin-bottom:28px}
+.svc-panel h3{font-family:var(--serif);font-size:clamp(1.5rem,2vw,2.2rem);font-weight:600;color:var(--ink);margin-bottom:12px}
+.svc-panel p{font-size:15px;color:var(--smoke);line-height:1.8;margin-bottom:28px}
+.svc-features{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.svc-feat{font-size:12px;padding:5px 14px;border:1px solid var(--mist);color:var(--smoke);letter-spacing:0.04em}
+.svc-panel .btn-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--navy);color:var(--white);
+  font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  padding:12px 24px;text-decoration:none;transition:background 0.25s;align-self:flex-start;
+}
+.svc-panel .btn-cta:hover{background:var(--navy-mid)}
+
+/* ─── DESTINATIONS ─── */
+.dest-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:280px 280px;gap:16px;margin-top:60px}
+.dest-card{
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:transform 0.4s var(--ease-smooth);
+}
+.dest-card:hover{transform:scale(0.98)}
+.dest-card:nth-child(1){grid-column:1/6;grid-row:1/2}
+.dest-card:nth-child(2){grid-column:6/9;grid-row:1/2}
+.dest-card:nth-child(3){grid-column:9/13;grid-row:1/2}
+.dest-card:nth-child(4){grid-column:1/5;grid-row:2/3}
+.dest-card:nth-child(5){grid-column:5/9;grid-row:2/3}
+.dest-card:nth-child(6){grid-column:9/13;grid-row:2/3}
+.dest-img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s var(--ease-smooth);filter:saturate(0.7)}
+.dest-card:hover .dest-img{transform:scale(1.05);filter:saturate(1)}
+.dest-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,27,42,0.85) 0%,rgba(13,27,42,0.1) 60%,transparent 100%);
+}
+.dest-content{position:absolute;bottom:0;left:0;right:0;padding:24px}
+.dest-name{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--white);line-height:1.2}
+.dest-tag{font-size:11px;color:var(--gold-lt);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px}
+.dest-arrow{
+  position:absolute;top:20px;right:20px;width:36px;height:36px;
+  background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;color:var(--white);font-size:16px;
+  transition:background 0.2s,transform 0.2s;
+}
+.dest-card:hover .dest-arrow{background:var(--gold);transform:rotate(45deg)}
+
+/* ─── PACKAGES ─── */
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.pkg-card{
+  background:var(--white);border:1px solid var(--mist);
+  transition:box-shadow 0.3s,transform 0.3s var(--ease-smooth);
+  cursor:pointer;
+}
+.pkg-card:hover{box-shadow:0 12px 48px rgba(0,0,0,0.1);transform:translateY(-4px)}
+.pkg-card.featured{border:2px solid var(--gold);position:relative}
+.pkg-badge{
+  position:absolute;top:-1px;left:24px;
+  background:var(--gold);color:var(--white);font-size:11px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;
+}
+.pkg-img{width:100%;height:200px;object-fit:cover;filter:saturate(0.8);transition:filter 0.3s}
+.pkg-card:hover .pkg-img{filter:saturate(1)}
+.pkg-body{padding:28px}
+.pkg-dest{font-size:11px;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.pkg-name{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);margin-bottom:10px;line-height:1.2}
+.pkg-desc{font-size:14px;color:var(--smoke);line-height:1.7;margin-bottom:20px}
+.pkg-includes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.pkg-inc-tag{font-size:11px;padding:4px 10px;background:var(--mist);color:var(--smoke)}
+.pkg-footer{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--mist)}
+.pkg-price-label{font-size:11px;color:var(--smoke);letter-spacing:0.06em;text-transform:uppercase}
+.pkg-price{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--navy)}
+.pkg-price-note{font-size:11px;color:var(--smoke)}
+.pkg-btn{
+  padding:10px 20px;background:var(--navy);color:var(--white);
+  font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:background 0.2s;
+}
+.pkg-btn:hover{background:var(--navy-mid)}
+
+/* ─── WHY ─── */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:64px}
+.why-list{display:flex;flex-direction:column;gap:0}
+.why-item{
+  display:flex;gap:20px;align-items:flex-start;padding:24px 0;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  transition:padding-left 0.3s;cursor:default;
+}
+.why-item:hover{padding-left:8px}
+.why-num{
+  font-family:var(--mono);font-size:11px;color:var(--gold);
+  letter-spacing:0.1em;margin-top:4px;flex-shrink:0;width:28px;
+}
+.why-text h4{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--white);margin-bottom:6px}
+.why-text p{font-size:14px;color:rgba(255,255,255,0.45);line-height:1.7}
+.why-visual{position:relative}
+.why-img{width:100%;height:500px;object-fit:cover;filter:saturate(0.5)}
+.why-card{
+  position:absolute;bottom:-20px;left:-20px;
+  background:var(--gold);padding:28px;max-width:240px;
+}
+.why-card-num{font-family:var(--serif);font-size:52px;font-weight:600;color:var(--navy);line-height:1}
+.why-card-txt{font-size:13px;color:var(--navy);margin-top:6px;font-weight:500}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials{padding:100px 5%;background:var(--cream)}
+.test-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.test-track{
+  display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:8px;scrollbar-width:none;
+}
+.test-track::-webkit-scrollbar{display:none}
+.test-card{
+  flex:0 0 380px;scroll-snap-align:start;
+  background:var(--white);padding:36px;border:1px solid var(--mist);
+  display:flex;flex-direction:column;position:relative;
+}
+.test-quote-mark{
+  font-family:var(--serif);font-size:80px;color:var(--gold-lt);
+  line-height:0.7;margin-bottom:24px;font-style:italic;
+}
+.test-quote{font-family:var(--serif);font-size:18px;font-style:italic;font-weight:300;color:var(--ink);line-height:1.6;flex:1;margin-bottom:24px}
+.test-stars{display:flex;gap:3px;margin-bottom:16px}
+.test-star{font-size:12px;color:var(--gold)}
+.test-author{display:flex;align-items:center;gap:12px;padding-top:20px;border-top:1px solid var(--mist)}
+.test-avatar{
+  width:44px;height:44px;background:var(--navy);color:var(--gold);
+  font-family:var(--serif);font-size:18px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.test-name{font-size:14px;font-weight:600;color:var(--ink)}
+.test-role{font-size:12px;color:var(--smoke)}
+.test-nav{display:flex;gap:8px}
+.test-btn{
+  width:40px;height:40px;border:1px solid var(--mist);background:var(--white);
+  cursor:pointer;font-size:16px;color:var(--smoke);transition:0.2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.test-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ─── CONTACT ─── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:64px}
+.contact-info{display:flex;flex-direction:column;gap:32px}
+.contact-item{display:flex;gap:16px;align-items:flex-start}
+.contact-icon{
+  width:44px;height:44px;border:1px solid rgba(201,168,76,0.3);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+  color:var(--gold);
+}
+.contact-item h4{font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px}
+.contact-item p,.contact-item a{font-size:15px;color:var(--white);text-decoration:none;line-height:1.6}
+.contact-item a:hover{color:var(--gold)}
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cf-group{display:flex;flex-direction:column;gap:6px}
+.cf-group label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4)}
+.cf-group input,.cf-group select,.cf-group textarea{
+  padding:12px 16px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);
+  font-family:var(--sans);font-size:14px;color:var(--white);outline:none;
+  transition:border-color 0.2s;
+}
+.cf-group input:focus,.cf-group select:focus,.cf-group textarea:focus{border-color:var(--gold);background:rgba(255,255,255,0.08)}
+.cf-group select option{background:var(--navy);color:var(--white)}
+.cf-group textarea{resize:vertical;min-height:120px}
+.cf-group input::placeholder,.cf-group textarea::placeholder{color:rgba(255,255,255,0.25)}
+.form-success{
+  display:none;padding:20px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold);font-size:14px;text-align:center;
+}
+.submit-btn{
+  padding:16px 32px;background:var(--gold);color:var(--navy);
+  font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:background 0.25s,transform 0.2s;display:flex;align-items:center;gap:10px;justify-content:center;
+}
+.submit-btn:hover{background:var(--gold-lt);transform:translateY(-1px)}
+.submit-btn:active{transform:translateY(0)}
+
+/* ─── PARTNERS STRIP ─── */
+.partners{padding:60px 5%;border-top:1px solid var(--mist);border-bottom:1px solid var(--mist)}
+.partners-label{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--smoke);text-align:center;margin-bottom:32px;font-weight:500}
+.partners-row{display:flex;justify-content:center;align-items:center;gap:48px;flex-wrap:wrap}
+.partner-name{
+  font-family:var(--serif);font-size:16px;color:var(--mist);
+  filter:grayscale(1);opacity:0.5;transition:opacity 0.2s,color 0.2s;cursor:default;
+}
+.partner-name:hover{opacity:0.9;color:var(--smoke)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--ink);padding:80px 5% 40px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:64px}
+.footer-brand p{font-size:14px;color:rgba(255,255,255,0.3);line-height:1.8;margin-top:16px;max-width:280px}
+.footer-socials{display:flex;gap:10px;margin-top:24px}
+.footer-soc{
+  width:36px;height:36px;border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;
+  transition:border-color 0.2s,color 0.2s;
+}
+.footer-soc:hover{border-color:var(--gold);color:var(--gold)}
+.footer-col h5{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-col ul li a{font-size:14px;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:32px;border-top:1px solid rgba(255,255,255,0.06);flex-wrap:wrap;gap:12px;
+}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.2)}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:12px;color:rgba(255,255,255,0.2);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:rgba(255,255,255,0.5)}
+
+/* ─── BACK TO TOP ─── */
+.btt{
+  position:fixed;bottom:32px;right:32px;width:44px;height:44px;
+  background:var(--gold);border:none;cursor:pointer;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--navy);
+  opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;
+}
+.btt.visible{opacity:1;transform:translateY(0)}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes slideUp{
+  from{transform:translateY(60px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+@keyframes ticker{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@keyframes countUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s var(--ease-smooth),transform 0.7s var(--ease-smooth)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{min-height:calc(100svh - var(--nav-h))}
+  .dest-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+  .dest-card:nth-child(n){grid-column:auto;grid-row:auto;height:220px}
+  .pkg-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .services-layout{grid-template-columns:1fr;min-height:auto}
+  .services-nav{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--mist)}
+  .svc-btn{border-bottom:none;border-right:1px solid var(--mist);flex-shrink:0}
+  .svc-btn::before{top:auto;bottom:0;left:0;right:0;width:auto;height:3px;transform:scaleX(0)}
+  .svc-btn.active::before{transform:scaleX(1)}
+  .why-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cf-row{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-links,.nav-book.desktop{display:none}
+  .hamburger{display:flex}
+  .mobile-nav{display:flex}
+  section,.section{padding:72px 5%}
+  .dest-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .dest-card{height:200px}
+  .pkg-grid{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(2.5rem,8vw,4rem)}
+  .why-card{left:10px;bottom:-10px}
+  .test-header{flex-direction:column;gap:24px;align-items:flex-start}
+  .test-card{flex:0 0 320px}
+  .partners-row{gap:24px}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .hero-stats{display:none}
+  .search-form{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ─── NAV ─── -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">AS</div>
+    <span class="nav-logo-name">Agency <span>Sashay</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-book desktop">Book a trip</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#destinations" onclick="closeMob()">Destinations</a>
+  <a href="#packages" onclick="closeMob()">Packages</a>
+  <a href="#testimonials" onclick="closeMob()">Stories</a>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#contact" onclick="closeMob()" class="mob-book">Book a trip →</a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-left-bg"></div>
+    <div style="position:relative;z-index:2;display:flex;flex-direction:column;height:100%;justify-content:flex-end;padding-bottom:80px">
+      <div class="hero-eyebrow">Harare, Zimbabwe — Est. 2020</div>
+      <h1>Travel with <em>intention,</em> arrive with confidence</h1>
+      <p class="hero-sub">Your dedicated travel partner for flights, hotels, bespoke holidays, honeymoons and events across Africa and beyond.</p>
+      <div class="hero-ctas">
+        <a href="#packages" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          View packages
+        </a>
+        <a href="#services" class="btn-ghost">Our services</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-count="500">0</div>
+        <div class="hero-stat-label">Trips planned</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-count="12">0</div>
+        <div class="hero-stat-label">Destinations</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-count="98">0</div>
+        <div class="hero-stat-label">% satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-main"></div>
+    <div class="hero-search-panel">
+      <div class="search-tabs">
+        <button class="search-tab active" onclick="switchSearchTab(this,'s-flights')">✈ Flights</button>
+        <button class="search-tab" onclick="switchSearchTab(this,'s-hotels')">🏨 Hotels</button>
+        <button class="search-tab" onclick="switchSearchTab(this,'s-packages')">🌴 Packages</button>
+      </div>
+      <div id="s-flights" class="search-form" style="display:grid">
+        <div class="sf-group"><label>From</label><input type="text" placeholder="Harare (HRE)" id="fromCity"></div>
+        <div class="sf-group"><label>To</label><input type="text" placeholder="Singapore (SIN)" id="toCity"></div>
+        <div class="sf-group"><label>Depart</label><input type="date"></div>
+        <div class="sf-group"><label>Return</label><input type="date"></div>
+        <div class="sf-group"><label>Passengers</label>
+          <select><option>1 Adult</option><option>2 Adults</option><option>Family (2+2)</option><option>Group (6+)</option></select>
+        </div>
+        <div class="sf-group"><label>Class</label>
+          <select><option>Economy</option><option>Business</option><option>First Class</option></select>
+        </div>
+        <button class="search-btn" onclick="doSearch('flight')">
+          Search flights
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h14M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="s-hotels" class="search-form" style="display:none">
+        <div class="sf-group wide"><label>Destination</label><input type="text" placeholder="Bali, Indonesia"></div>
+        <div class="sf-group"><label>Check-in</label><input type="date"></div>
+        <div class="sf-group"><label>Check-out</label><input type="date"></div>
+        <div class="sf-group"><label>Guests</label><select><option>1</option><option>2</option><option>3+</option></select></div>
+        <div class="sf-group"><label>Rooms</label><select><option>1</option><option>2</option><option>3+</option></select></div>
+        <button class="search-btn" onclick="doSearch('hotel')">
+          Find hotels
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h14M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="s-packages" class="search-form" style="display:none">
+        <div class="sf-group wide"><label>Where to?</label>
+          <select><option value="">Select destination</option><option>Singapore</option><option>Bali</option><option>Thailand</option><option>Maldives</option><option>Mauritius</option><option>Dubai</option></select>
+        </div>
+        <div class="sf-group"><label>Travel month</label>
+          <select><option>May 2026</option><option>Jun 2026</option><option>Jul 2026</option><option>Aug 2026</option><option>Sep 2026</option><option>Dec 2026</option></select>
+        </div>
+        <div class="sf-group"><label>Travellers</label>
+          <select><option>Solo</option><option>Couple / Honeymoon</option><option>Family</option><option>Group</option></select>
+        </div>
+        <button class="search-btn" onclick="doSearch('package')">
+          Explore packages
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h14M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS PANEL -->
+<div class="results-panel" id="resultsPanel">
+  <div class="results-drawer">
+    <button class="results-close" onclick="closeResults()">✕</button>
+    <div class="results-title" id="resultsTitle">Search Results</div>
+    <div class="results-sub" id="resultsSub">Showing best options for your journey</div>
+    <div id="resultsBody"></div>
+  </div>
+</div>
+
+<!-- ─── TICKER ─── -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">✈ International Flights <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🏨 Hotel Reservations <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🌴 Holiday Packages <span class="ticker-dot"></span></span>
+    <span class="ticker-item">💍 Honeymoon Specialists <span class="ticker-dot"></span></span>
+    <span class="ticker-item">👥 Group Travel <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🛳 Cruise Bookings <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🛂 Visa Assistance <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🛡 Travel Insurance <span class="ticker-dot"></span></span>
+    <span class="ticker-item">✈ International Flights <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🏨 Hotel Reservations <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🌴 Holiday Packages <span class="ticker-dot"></span></span>
+    <span class="ticker-item">💍 Honeymoon Specialists <span class="ticker-dot"></span></span>
+    <span class="ticker-item">👥 Group Travel <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🛳 Cruise Bookings <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🛂 Visa Assistance <span class="ticker-dot"></span></span>
+    <span class="ticker-item">🛡 Travel Insurance <span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- ─── SERVICES ─── -->
+<section class="section" id="services">
+  <div class="sec-eyebrow">What we do</div>
+  <h2 class="sec-h2">Every journey, <em>handled</em></h2>
+  <p class="sec-p">One partner, every detail. From your first search to your safe return.</p>
+  <div class="services-layout reveal">
+    <div class="services-nav">
+      <button class="svc-btn active" onclick="switchSvc(this,'sv-flights')">
+        <div class="svc-btn-icon">✈</div>
+        <span class="svc-btn-label">Flight Bookings</span>
+      </button>
+      <button class="svc-btn" onclick="switchSvc(this,'sv-hotels')">
+        <div class="svc-btn-icon">🏨</div>
+        <span class="svc-btn-label">Hotels & Resorts</span>
+      </button>
+      <button class="svc-btn" onclick="switchSvc(this,'sv-holidays')">
+        <div class="svc-btn-icon">🌴</div>
+        <span class="svc-btn-label">Holiday Packages</span>
+      </button>
+      <button class="svc-btn" onclick="switchSvc(this,'sv-honeymoon')">
+        <div class="svc-btn-icon">💍</div>
+        <span class="svc-btn-label">Honeymoon</span>
+      </button>
+      <button class="svc-btn" onclick="switchSvc(this,'sv-groups')">
+        <div class="svc-btn-icon">👥</div>
+        <span class="svc-btn-label">Groups & Events</span>
+      </button>
+      <button class="svc-btn" onclick="switchSvc(this,'sv-visa')">
+        <div class="svc-btn-icon">🛂</div>
+        <span class="svc-btn-label">Visa Assistance</span>
+      </button>
+      <button class="svc-btn" onclick="switchSvc(this,'sv-cruise')">
+        <div class="svc-btn-icon">🛳</div>
+        <span class="svc-btn-label">Cruise Bookings</span>
+      </button>
+    </div>
+    <div>
+      <div class="svc-panel active" id="sv-flights">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80" alt="Flights">
+        <h3>International & Domestic Flights</h3>
+        <p>From Harare to anywhere. We source the best fares across all major airlines and routes, ensuring you travel comfortably and cost-effectively. Business, economy, or first class — we handle it all with expert precision.</p>
+        <div class="svc-features">
+          <span class="svc-feat">All major airlines</span>
+          <span class="svc-feat">Best price guarantee</span>
+          <span class="svc-feat">Flexible rebooking</span>
+          <span class="svc-feat">24/7 support</span>
+        </div>
+        <a href="#contact" class="btn-cta">Enquire about flights →</a>
+      </div>
+      <div class="svc-panel" id="sv-hotels">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=80" alt="Hotels">
+        <h3>Hotels & Resort Bookings</h3>
+        <p>From boutique hideaways to 5-star resorts, we match you with accommodations that suit your style and budget. We handle negotiations, upgrades, and special requests so you arrive to a warm welcome every time.</p>
+        <div class="svc-features">
+          <span class="svc-feat">Curated selection</span>
+          <span class="svc-feat">Exclusive rates</span>
+          <span class="svc-feat">Room upgrades</span>
+          <span class="svc-feat">Special requests</span>
+        </div>
+        <a href="#contact" class="btn-cta">Find your hotel →</a>
+      </div>
+      <div class="svc-panel" id="sv-holidays">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80" alt="Holidays">
+        <h3>Curated Holiday Packages</h3>
+        <p>Fully packaged holidays tailored to you — flights, hotels, transfers, and activities woven together seamlessly. Whether it's a tropical escape or a city break, we design every detail for an effortless experience.</p>
+        <div class="svc-features">
+          <span class="svc-feat">All-inclusive options</span>
+          <span class="svc-feat">Bespoke itineraries</span>
+          <span class="svc-feat">Transparent pricing</span>
+          <span class="svc-feat">Family friendly</span>
+        </div>
+        <a href="#packages" class="btn-cta">Explore packages →</a>
+      </div>
+      <div class="svc-panel" id="sv-honeymoon">
+        <img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=900&q=80" alt="Honeymoon">
+        <h3>Bespoke Honeymoon Packages</h3>
+        <p>Your once-in-a-lifetime journey deserves extraordinary care. From private villa bookings in Bali to sunset cruises in the Maldives, we craft honeymoon experiences that begin where ordinary ends.</p>
+        <div class="svc-features">
+          <span class="svc-feat">Private villas</span>
+          <span class="svc-feat">Romantic dining</span>
+          <span class="svc-feat">Couple experiences</span>
+          <span class="svc-feat">Surprise elements</span>
+        </div>
+        <a href="#contact" class="btn-cta">Plan your honeymoon →</a>
+      </div>
+      <div class="svc-panel" id="sv-groups">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&q=80" alt="Groups">
+        <h3>Groups, Events & Incentive Travel</h3>
+        <p>From corporate incentive trips to family reunions and school tours, we manage every logistical detail for groups of any size. Coordinated, stress-free, and built for memorable shared experiences.</p>
+        <div class="svc-features">
+          <span class="svc-feat">Group rates</span>
+          <span class="svc-feat">Full logistics</span>
+          <span class="svc-feat">Event planning</span>
+          <span class="svc-feat">6 to 600+ pax</span>
+        </div>
+        <a href="#contact" class="btn-cta">Plan a group trip →</a>
+      </div>
+      <div class="svc-panel" id="sv-visa">
+        <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=900&q=80" alt="Visa">
+        <h3>Visa Application Assistance</h3>
+        <p>Navigating visa requirements is one of travel's most stressful parts. Our team guides you through every requirement, document, and deadline — increasing your chances of a smooth, approved application.</p>
+        <div class="svc-features">
+          <span class="svc-feat">Document checklist</span>
+          <span class="svc-feat">Application review</span>
+          <span class="svc-feat">Status tracking</span>
+          <span class="svc-feat">All major visas</span>
+        </div>
+        <a href="#contact" class="btn-cta">Get visa help →</a>
+      </div>
+      <div class="svc-panel" id="sv-cruise">
+        <img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?w=900&q=80" alt="Cruise">
+        <h3>Cruise Ship Bookings</h3>
+        <p>Set sail with the world's best cruise lines. We handle cabin selection, port excursions, onboard dining preferences, and all pre-cruise logistics — all you need to do is pack and arrive.</p>
+        <div class="svc-features">
+          <span class="svc-feat">Royal Caribbean</span>
+          <span class="svc-feat">Carnival Cruises</span>
+          <span class="svc-feat">Cabin selection</span>
+          <span class="svc-feat">Shore excursions</span>
+        </div>
+        <a href="#contact" class="btn-cta">Book a cruise →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DESTINATIONS ─── -->
+<section class="section alt" id="destinations">
+  <div class="sec-eyebrow">Destinations</div>
+  <h2 class="sec-h2">Places we know <em>intimately</em></h2>
+  <div class="dest-grid reveal">
+    <div class="dest-card">
+      <img class="dest-img" src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=800&q=80" alt="Singapore">
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <div class="dest-name">Singapore</div>
+        <div class="dest-tag">City · Culture · Cuisine</div>
+      </div>
+      <div class="dest-arrow">↗</div>
+    </div>
+    <div class="dest-card">
+      <img class="dest-img" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80" alt="Bali">
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <div class="dest-name">Bali</div>
+        <div class="dest-tag">Temples · Beaches · Retreats</div>
+      </div>
+      <div class="dest-arrow">↗</div>
+    </div>
+    <div class="dest-card">
+      <img class="dest-img" src="https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?w=800&q=80" alt="Thailand">
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <div class="dest-name">Thailand</div>
+        <div class="dest-tag">Islands · Temples · Street food</div>
+      </div>
+      <div class="dest-arrow">↗</div>
+    </div>
+    <div class="dest-card">
+      <img class="dest-img" src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800&q=80" alt="Maldives">
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <div class="dest-name">Maldives</div>
+        <div class="dest-tag">Overwater villas · Coral reefs</div>
+      </div>
+      <div class="dest-arrow">↗</div>
+    </div>
+    <div class="dest-card">
+      <img class="dest-img" src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=800&q=80" alt="Dubai">
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <div class="dest-name">Dubai</div>
+        <div class="dest-tag">Luxury · Shopping · Desert</div>
+      </div>
+      <div class="dest-arrow">↗</div>
+    </div>
+    <div class="dest-card">
+      <img class="dest-img" src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=800&q=80" alt="Turkey">
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <div class="dest-name">Turkey</div>
+        <div class="dest-tag">History · Coastline · Hospitality</div>
+      </div>
+      <div class="dest-arrow">↗</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:36px">
+    <a href="#contact" class="btn-primary" style="background:var(--navy);color:var(--white);display:inline-flex">
+      Request a custom destination →
+    </a>
+  </div>
+</section>
+
+<!-- ─── PACKAGES ─── -->
+<section class="section" id="packages">
+  <div class="sec-eyebrow">Featured packages</div>
+  <h2 class="sec-h2">Curated for every kind of <em>traveller</em></h2>
+  <div class="pkg-grid reveal">
+    <div class="pkg-card">
+      <img class="pkg-img" src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80" alt="Singapore">
+      <div class="pkg-body">
+        <div class="pkg-dest">🇸🇬 Singapore</div>
+        <div class="pkg-name">City Lights & Marina Bay</div>
+        <div class="pkg-desc">5 nights in the heart of Singapore — Gardens by the Bay, Sentosa Island, Michelin-starred dining and seamless city exploration.</div>
+        <div class="pkg-includes">
+          <span class="pkg-inc-tag">✈ Flights</span>
+          <span class="pkg-inc-tag">🏨 Hotel</span>
+          <span class="pkg-inc-tag">🚌 Transfers</span>
+          <span class="pkg-inc-tag">🎟 Activities</span>
+        </div>
+        <div class="pkg-footer">
+          <div>
+            <div class="pkg-price-label">From (per person)</div>
+            <div class="pkg-price">$1,850</div>
+            <div class="pkg-price-note">based on twin share</div>
+          </div>
+          <button class="pkg-btn" onclick="enquirePkg('Singapore City Lights')">Enquire</button>
+        </div>
+      </div>
+    </div>
+    <div class="pkg-card featured">
+      <div class="pkg-badge">Most popular</div>
+      <img class="pkg-img" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali">
+      <div class="pkg-body">
+        <div class="pkg-dest">🇮🇩 Bali, Indonesia</div>
+        <div class="pkg-name">Honeymoon in Bali</div>
+        <div class="pkg-desc">7 nights in a private villa — couples' spa, sunset dinners, rice terrace walks, and a dedicated local guide for a truly intimate escape.</div>
+        <div class="pkg-includes">
+          <span class="pkg-inc-tag">✈ Return flights</span>
+          <span class="pkg-inc-tag">🏡 Private villa</span>
+          <span class="pkg-inc-tag">🍽 Breakfast daily</span>
+          <span class="pkg-inc-tag">💆 Spa session</span>
+        </div>
+        <div class="pkg-footer">
+          <div>
+            <div class="pkg-price-label">From (per couple)</div>
+            <div class="pkg-price">$3,200</div>
+            <div class="pkg-price-note">all-inclusive</div>
+          </div>
+          <button class="pkg-btn" onclick="enquirePkg('Bali Honeymoon')">Enquire</button>
+        </div>
+      </div>
+    </div>
+    <div class="pkg-card">
+      <img class="pkg-img" src="https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?w=600&q=80" alt="Thailand">
+      <div class="pkg-body">
+        <div class="pkg-dest">🇹🇭 Thailand</div>
+        <div class="pkg-name">Bangkok to Phuket Explorer</div>
+        <div class="pkg-desc">8 days of contrasts — iconic Bangkok temples, buzzing street food, then the crystal waters and white sands of Phuket's finest beaches.</div>
+        <div class="pkg-includes">
+          <span class="pkg-inc-tag">✈ Flights</span>
+          <span class="pkg-inc-tag">🏨 2 hotels</span>
+          <span class="pkg-inc-tag">🚌 Transfers</span>
+          <span class="pkg-inc-tag">🏝 Beach tour</span>
+        </div>
+        <div class="pkg-footer">
+          <div>
+            <div class="pkg-price-label">From (per person)</div>
+            <div class="pkg-price">$1,650</div>
+            <div class="pkg-price-note">based on twin share</div>
+          </div>
+          <button class="pkg-btn" onclick="enquirePkg('Thailand Explorer')">Enquire</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY ─── -->
+<section class="section dark" id="why">
+  <div class="sec-eyebrow">Why Agency Sashay</div>
+  <h2 class="sec-h2" style="color:var(--white)">Your journey. Our <em>responsibility.</em></h2>
+  <div class="why-grid">
+    <div class="why-list">
+      <div class="why-item reveal">
+        <div class="why-num">01</div>
+        <div class="why-text">
+          <h4>Personalised from the first call</h4>
+          <p>We don't send you links and wish you luck. Every enquiry is handled by a real travel expert who understands your needs, budget, and preferences.</p>
+        </div>
+      </div>
+      <div class="why-item reveal" style="transition-delay:0.1s">
+        <div class="why-num">02</div>
+        <div class="why-text">
+          <h4>One partner for everything</h4>
+          <p>Flights, hotels, visas, insurance, transfers — all managed under one roof. No juggling multiple agencies or booking platforms.</p>
+        </div>
+      </div>
+      <div class="why-item reveal" style="transition-delay:0.2s">
+        <div class="why-num">03</div>
+        <div class="why-text">
+          <h4>24/7 support while you travel</h4>
+          <p>Whether it's a missed connection or a last-minute change, our team is reachable any hour. You're never stranded, never alone.</p>
+        </div>
+      </div>
+      <div class="why-item reveal" style="transition-delay:0.3s">
+        <div class="why-num">04</div>
+        <div class="why-text">
+          <h4>Transparent, honest pricing</h4>
+          <p>No hidden fees. No bait-and-switch. We tell you exactly what you're paying for, and work hard to give you maximum value at every price point.</p>
+        </div>
+      </div>
+      <div class="why-item reveal" style="transition-delay:0.4s">
+        <div class="why-num">05</div>
+        <div class="why-text">
+          <h4>Deep destination knowledge</h4>
+          <p>We don't just book — we advise. Our team has first-hand experience in the destinations we sell, so the recommendations are real, not just brochure talk.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <img class="why-img" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=700&q=80" alt="Travel planning">
+      <div class="why-card">
+        <div class="why-card-num">500+</div>
+        <div class="why-card-txt">Journeys crafted and counting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="testimonials" id="testimonials">
+  <div class="test-header">
+    <div>
+      <div class="sec-eyebrow">Client stories</div>
+      <h2 class="sec-h2">Words from those <em>who've travelled</em></h2>
+    </div>
+    <div class="test-nav">
+      <button class="test-btn" id="testPrev">←</button>
+      <button class="test-btn" id="testNext">→</button>
+    </div>
+  </div>
+  <div class="test-track" id="testTrack">
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote">Our Bali honeymoon was absolutely magical. From the private villa to the couples' spa and the sunset dinner on the cliff — every single detail was arranged perfectly. We didn't have to think about a thing.</div>
+      <div class="test-author">
+        <div class="test-avatar">TM</div>
+        <div>
+          <div class="test-name">Tafadzwa & Maidei</div>
+          <div class="test-role">Newlyweds — Harare, Zimbabwe</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote">We booked our company's annual incentive trip through Agency Sashay — 28 people to Thailand. Perfectly coordinated, every transfer on time, hotels were excellent. The team was responsive every step of the way.</div>
+      <div class="test-author">
+        <div class="test-avatar">NC</div>
+        <div>
+          <div class="test-name">Nyasha Chidhakwa</div>
+          <div class="test-role">HR Director — Corporate Client, Zimbabwe</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote">The visa assistance was a lifesaver. The team walked us through every single document for Singapore, checked everything twice, and we got approved within days. Our family trip was completely stress-free.</div>
+      <div class="test-author">
+        <div class="test-avatar">FD</div>
+        <div>
+          <div class="test-name">Farai Dube</div>
+          <div class="test-role">Family Traveller — Harare, Zimbabwe</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote">I've used several travel agencies over the years and Agency Sashay is head and shoulders above the rest. Real expertise, genuine care, and they actually answer the phone. Booked three trips now and never looked back.</div>
+      <div class="test-author">
+        <div class="test-avatar">RM</div>
+        <div>
+          <div class="test-name">Rudo Mawere</div>
+          <div class="test-role">Frequent Traveller — Harare, Zimbabwe</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote">The cruise booking experience was seamless — cabin selection, shore excursions, the lot. We sailed with Royal Caribbean and it was the best holiday our family has ever taken. Already planning the next one.</div>
+      <div class="test-author">
+        <div class="test-avatar">BK</div>
+        <div>
+          <div class="test-name">Brian & Karen Khumalo</div>
+          <div class="test-role">Family — Bulawayo, Zimbabwe</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PARTNERS ─── -->
+<section class="partners">
+  <div class="partners-label">Proud to partner with</div>
+  <div class="partners-row">
+    <span class="partner-name">Singapore Airlines</span>
+    <span class="partner-name">Emirates</span>
+    <span class="partner-name">Ethiopian Airlines</span>
+    <span class="partner-name">Qatar Airways</span>
+    <span class="partner-name">Marriott</span>
+    <span class="partner-name">Hilton</span>
+    <span class="partner-name">Royal Caribbean</span>
+    <span class="partner-name">Carnival Cruises</span>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section class="section alt" id="about">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center" class="about-grid">
+    <div>
+      <div class="sec-eyebrow">About us</div>
+      <h2 class="sec-h2">People-powered travel from the <em>heart of Harare</em></h2>
+      <p class="sec-p" style="color:var(--smoke)">We are a team of passionate travel professionals based in Harare, Zimbabwe, committed to delivering seamless travel experiences for individuals, families, and organisations across Africa and beyond.</p>
+      <p class="sec-p" style="color:var(--smoke);margin-top:16px">Our strength lies not in algorithms but in relationships — with our clients, our airline and hotel partners, and the destinations we know and love.</p>
+      <div style="margin-top:40px;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;align-items:flex-start;gap:16px">
+          <div style="width:44px;height:44px;border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;color:var(--gold)">📍</div>
+          <div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--smoke);margin-bottom:4px">Office</div>
+            <div style="font-size:15px;color:var(--ink);line-height:1.6">Finsure House, Corner Second Street & Kwame Nkrumah Ave,<br>1st Floor, Office 16, Harare, Zimbabwe</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:16px">
+          <div style="width:44px;height:44px;border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;color:var(--gold)">📞</div>
+          <div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--smoke);margin-bottom:4px">Phone</div>
+            <div style="font-size:15px;color:var(--ink);line-height:1.8">
+              <a href="tel:+263715112340" style="color:var(--ink);text-decoration:none;display:block">+263 715 112 340</a>
+              <a href="tel:+263775176119" style="color:var(--ink);text-decoration:none;display:block">+263 775 176 119</a>
+              <a href="tel:+263775380501" style="color:var(--ink);text-decoration:none;display:block">+263 775 380 501</a>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:16px">
+          <div style="width:44px;height:44px;border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;color:var(--gold)">✉️</div>
+          <div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--smoke);margin-bottom:4px">Email</div>
+            <div style="font-size:15px;line-height:1.8">
+              <a href="mailto:info@agencysashay.com" style="color:var(--ink);text-decoration:none;display:block;transition:color 0.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--ink)'">info@agencysashay.com</a>
+              <a href="mailto:anthea@agencysashay.com" style="color:var(--ink);text-decoration:none;display:block;transition:color 0.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--ink)'">anthea@agencysashay.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80" alt="Agency Sashay team" style="width:100%;height:460px;object-fit:cover;filter:saturate(0.7)">
+      <div style="position:absolute;top:24px;right:-12px;background:var(--gold);padding:20px 24px;text-align:center">
+        <div style="font-family:var(--serif);font-size:36px;font-weight:600;color:var(--navy)">98%</div>
+        <div style="font-size:12px;color:var(--navy);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-top:2px">Client satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <style>@media(max-width:768px){.about-grid{grid-template-columns:1fr!important;gap:40px!important}}</style>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="section dark" id="contact">
+  <div class="sec-eyebrow">Get in touch</div>
+  <h2 class="sec-h2" style="color:var(--white)">Let's plan your next <em>journey</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p style="font-size:16px;color:rgba(255,255,255,0.5);line-height:1.8;max-width:400px">No pressure. No automated responses. Just a real conversation with a travel expert who genuinely wants to get your trip right.</p>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Our office</h4>
+          <p>Finsure House, 1st Floor, Office 16<br>Corner 2nd St & Kwame Nkrumah Ave<br>Harare, Zimbabwe</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Call us</h4>
+          <a href="tel:+263715112340">+263 715 112 340</a>
+          <a href="tel:+263775176119">+263 775 176 119</a>
+          <a href="tel:+263775380501">+263 775 380 501</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <h4>Email us</h4>
+          <a href="mailto:info@agencysashay.com">info@agencysashay.com</a>
+          <a href="mailto:anthea@agencysashay.com">anthea@agencysashay.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕒</div>
+        <div>
+          <h4>Office hours</h4>
+          <p>Monday – Friday: 8:00am – 5:30pm<br>Saturday: 9:00am – 1:00pm</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <div class="contact-form" id="contactForm">
+        <div class="cf-row">
+          <div class="cf-group"><label>Full name *</label><input type="text" id="cf-name" placeholder="Your name" required></div>
+          <div class="cf-group"><label>Company</label><input type="text" placeholder="If applicable"></div>
+        </div>
+        <div class="cf-row">
+          <div class="cf-group"><label>Phone *</label><input type="tel" id="cf-phone" placeholder="+263..."></div>
+          <div class="cf-group"><label>Email *</label><input type="email" id="cf-email" placeholder="your@email.com"></div>
+        </div>
+        <div class="cf-group">
+          <label>Service interested in</label>
+          <select id="cf-service">
+            <option value="">Select a service</option>
+            <option>International Flights</option>
+            <option>Domestic Flights</option>
+            <option>Hotel Reservations</option>
+            <option>Holiday Package</option>
+            <option>Honeymoon Package</option>
+            <option>Group / Family Travel</option>
+            <option>Cruise Ship Booking</option>
+            <option>Visa Application Assistance</option>
+            <option>Travel Insurance</option>
+            <option>Events & Incentive Travel</option>
+          </select>
+        </div>
+        <div class="cf-group">
+          <label>Preferred destination</label>
+          <select>
+            <option value="">Select if known</option>
+            <option>Singapore</option>
+            <option>Bali</option>
+            <option>Thailand</option>
+            <option>Maldives</option>
+            <option>Dubai</option>
+            <option>Turkey</option>
+            <option>Mauritius</option>
+            <option>Europe</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="cf-group">
+          <label>Tell us about your trip</label>
+          <textarea id="cf-message" placeholder="Dates, number of travellers, budget range, special requests..."></textarea>
+        </div>
+        <div class="form-success" id="formSuccess">
+          ✓ Thank you! We'll be in touch within one business day.
+        </div>
+        <button class="submit-btn" onclick="submitForm()">
+          Send enquiry
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+        <div style="width:36px;height:36px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:13px;color:var(--gold)">AS</div>
+        <span style="font-family:var(--serif);font-size:20px;font-weight:600;color:var(--white)">Agency <span style="color:var(--gold)">Sashay</span></span>
+      </div>
+      <p>Travel with confidence. Your trusted partner for flights, hotels, bespoke holidays, honeymoons and group travel from Harare, Zimbabwe.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-soc" aria-label="Facebook">f</a>
+        <a href="#" class="footer-soc" aria-label="Instagram">ig</a>
+        <a href="#" class="footer-soc" aria-label="WhatsApp">wa</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Flights</a></li>
+        <li><a href="#services">Hotels & Resorts</a></li>
+        <li><a href="#services">Holiday Packages</a></li>
+        <li><a href="#services">Honeymoon</a></li>
+        <li><a href="#services">Group Travel</a></li>
+        <li><a href="#services">Cruise Bookings</a></li>
+        <li><a href="#services">Visa Assistance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Destinations</h5>
+      <ul>
+        <li><a href="#destinations">Singapore</a></li>
+        <li><a href="#destinations">Bali</a></li>
+        <li><a href="#destinations">Thailand</a></li>
+        <li><a href="#destinations">Maldives</a></li>
+        <li><a href="#destinations">Dubai</a></li>
+        <li><a href="#destinations">Turkey</a></li>
+        <li><a href="#destinations">More destinations</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#testimonials">Client stories</a></li>
+        <li><a href="#contact">Book a trip</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Agency Sashay. All rights reserved. Harare, Zimbabwe.</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+// ─── CURSOR
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('a,button,.dest-card,.pkg-card,.result-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='6px';cur.style.height='6px';ring.style.width='52px';ring.style.height='52px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='36px';ring.style.height='36px'});
+});
+
+// ─── NAV SCROLL
+const nav=document.getElementById('mainNav');
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>40);
+  btt.classList.toggle('visible',window.scrollY>500);
+});
+
+// ─── MOBILE MENU
+const ham=document.getElementById('hamburger');
+const mob=document.getElementById('mobileNav');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');mob.classList.toggle('open')});
+function closeMob(){ham.classList.remove('open');mob.classList.remove('open')}
+
+// ─── SEARCH TABS
+function switchSearchTab(btn,id){
+  document.querySelectorAll('.search-tab').forEach(t=>t.classList.remove('active'));
+  ['s-flights','s-hotels','s-packages'].forEach(i=>{const el=document.getElementById(i);if(el)el.style.display='none'});
+  btn.classList.add('active');
+  document.getElementById(id).style.display='grid';
+}
+
+// ─── MOCK SEARCH RESULTS
+const mockData={
+  flight:[
+    {icon:'✈',name:'Singapore Airlines',detail:'HRE → SIN | 14h 30m | Non-stop via Dubai',tags:['Business','Economy'],price:'$1,240',per:'per person'},
+    {icon:'✈',name:'Emirates',detail:'HRE → BKK | 12h 00m | 1 stop Dubai',tags:['Economy','Plus Baggage'],price:'$890',per:'per person'},
+    {icon:'✈',name:'Ethiopian Airlines',detail:'HRE → SIN | 18h 45m | 1 stop Addis',tags:['Economy'],price:'$720',per:'per person'},
+  ],
+  hotel:[
+    {icon:'🏨',name:'Marina Bay Sands',detail:'Singapore · 5-star · Infinity pool',tags:['Breakfast','Spa'],price:'$320',per:'per night'},
+    {icon:'🏨',name:'COMO Uma Canggu',detail:'Bali · Boutique · Beachside',tags:['Honeymoon suite'],price:'$180',per:'per night'},
+    {icon:'🏨',name:'Rosewood Bangkok',detail:'Thailand · Luxury · City centre',tags:['Rooftop bar'],price:'$210',per:'per night'},
+  ],
+  package:[
+    {icon:'🌴',name:'Bali Honeymoon 7N',detail:'Flights + Private Villa + Spa + Breakfast',tags:['All-inclusive','Honeymoon'],price:'$3,200',per:'per couple'},
+    {icon:'🌴',name:'Singapore City 5N',detail:'Flights + Hotel + Transfers + Activities',tags:['Family','Couple'],price:'$1,850',per:'per person'},
+    {icon:'🌴',name:'Thailand Explorer 8D',detail:'Bangkok + Phuket · Flights + 2 Hotels',tags:['Adventure','Beach'],price:'$1,650',per:'per person'},
+  ]
+};
+function doSearch(type){
+  const panel=document.getElementById('resultsPanel');
+  const title=document.getElementById('resultsTitle');
+  const sub=document.getElementById('resultsSub');
+  const body=document.getElementById('resultsBody');
+  const from=document.getElementById('fromCity')?.value||'your city';
+  const to=document.getElementById('toCity')?.value||'your destination';
+  const data=mockData[type];
+  title.textContent=type==='flight'?`Flights from ${from} to ${to}`:type==='hotel'?'Available Hotels':'Holiday Packages';
+  sub.textContent=`Showing ${data.length} options — contact us to confirm and book`;
+  body.innerHTML=data.map(d=>`
+    <div class="result-card" onclick="enquireResult('${d.name}')">
+      <div class="result-icon">${d.icon}</div>
+      <div>
+        <div class="result-info-name">${d.name}</div>
+        <div class="result-info-detail">${d.detail}</div>
+        <div class="result-info-tags">${d.tags.map(t=>`<span class="result-tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="result-price">
+        <div class="result-price-from">From</div>
+        <div class="result-price-amt">${d.price}</div>
+        <div class="result-price-from">${d.per}</div>
+        <button class="result-price-btn">Enquire</button>
+      </div>
+    </div>`).join('');
+  panel.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeResults(){
+  document.getElementById('resultsPanel').classList.remove('open');
+  document.body.style.overflow='';
+}
+function enquireResult(name){
+  closeResults();
+  document.getElementById('cf-service').value='';
+  document.getElementById('cf-message').value=`I'm interested in: ${name}. Please send me more details and pricing.`;
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('resultsPanel').addEventListener('click',function(e){if(e.target===this)closeResults()});
+
+// ─── SERVICE TABS
+function switchSvc(btn,id){
+  document.querySelectorAll('.svc-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.svc-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+// ─── TESTIMONIALS SLIDER
+const track=document.getElementById('testTrack');
+document.getElementById('testPrev').addEventListener('click',()=>track.scrollBy({left:-400,behavior:'smooth'}));
+document.getElementById('testNext').addEventListener('click',()=>track.scrollBy({left:400,behavior:'smooth'}));
+
+// ─── CONTACT FORM
+function submitForm(){
+  const name=document.getElementById('cf-name').value.trim();
+  const email=document.getElementById('cf-email').value.trim();
+  const phone=document.getElementById('cf-phone').value.trim();
+  if(!name||!email||!phone){
+    alert('Please fill in your name, email, and phone number.');return;
+  }
+  const btn=document.querySelector('.submit-btn');
+  btn.textContent='Sending...';btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('formSuccess').style.display='block';
+    btn.textContent='Sent ✓';
+    setTimeout(()=>{
+      btn.textContent='Send enquiry';btn.disabled=false;
+      document.getElementById('formSuccess').style.display='none';
+      document.getElementById('cf-name').value='';
+      document.getElementById('cf-email').value='';
+      document.getElementById('cf-phone').value='';
+      document.getElementById('cf-message').value='';
+    },5000);
+  },1200);
+}
+
+// ─── PACKAGE ENQUIRE
+function enquirePkg(name){
+  document.getElementById('cf-service').value='Holiday Package';
+  document.getElementById('cf-message').value=`I'm interested in the "${name}" package. Please send me availability and pricing details.`;
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+}
+
+// ─── SCROLL REVEAL
+const revEls=document.querySelectorAll('.reveal');
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target)}});
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+revEls.forEach(el=>revObs.observe(el));
+
+// ─── COUNT UP
+function countUp(el,target,suffix=''){
+  const dur=1800;const step=dur/60;let cur=0;
+  const inc=target/60;
+  const t=setInterval(()=>{
+    cur=Math.min(cur+inc,target);
+    el.textContent=Math.round(cur)+(suffix||'');
+    if(cur>=target)clearInterval(t);
+  },step);
+}
+const statEls=document.querySelectorAll('[data-count]');
+const statObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;const target=parseInt(el.dataset.count);
+      const suffix=el.parentElement.querySelector('.hero-stat-label').textContent.includes('%')?'%':'+';
+      countUp(el,target,suffix);statObs.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+statEls.forEach(el=>statObs.observe(el));
+
+// ─── KEYBOARD ESC
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeResults();closeMob()}});
+</script>
+</body>
+</html>
